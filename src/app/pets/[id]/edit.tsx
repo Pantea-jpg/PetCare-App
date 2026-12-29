@@ -8,8 +8,6 @@ import { usePets } from "../../../context/PetContext";
 
 import PetForm, { PetFormValues } from "../../../components/pet/PetForm";
 
-
-
 import {
   uploadPetImage,
   deletePetImage,
@@ -58,7 +56,6 @@ export default function EditPetScreen() {
     let uploadedImagePath: string | null = null;
 
     try {
-      // Upload the new image if one was selected.
       if (image) {
         const { data, error } = await uploadPetImage(image.uri, image.mimeType);
 
@@ -70,13 +67,11 @@ export default function EditPetScreen() {
         uploadedImagePath = data;
       }
 
-      // Update pet information in the database.
       await editPet(pet.id, {
         ...values,
         image_path: newImagePath,
       });
     } catch (error) {
-      // If updating the pet fails, remove the newly uploaded image.
       if (uploadedImagePath) {
         try {
           const cleanup = await deletePetImage(uploadedImagePath);
@@ -92,7 +87,6 @@ export default function EditPetScreen() {
       throw error;
     }
 
-    // Delete the old image only after the pet update succeeds.
     let oldImageDeleteError: string | null = null;
 
     if (image && oldImagePath && oldImagePath !== newImagePath) {

@@ -39,7 +39,7 @@ export function PetsProvider({ children }: PetsProviderProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Load pets and manage only loading-related errors.
+
   const refreshPets = async () => {
     try {
       setLoading(true);
@@ -63,7 +63,7 @@ export function PetsProvider({ children }: PetsProviderProps) {
     }
   };
 
-  // Add a new pet.
+
   const addPet = async (pet: NewPet) => {
     const { error } = await createPet(pet);
 
@@ -74,7 +74,7 @@ export function PetsProvider({ children }: PetsProviderProps) {
     await refreshPets();
   };
 
-  // Update an existing pet.
+
   const editPet = async (id: string, updates: PetUpdate) => {
     const { error } = await updatePet(id, updates);
 
@@ -85,7 +85,7 @@ export function PetsProvider({ children }: PetsProviderProps) {
     await refreshPets();
   };
 
-  // Delete an existing pet.
+ 
   const removePet = async (id: string) => {
     const { error } = await deletePet(id);
 

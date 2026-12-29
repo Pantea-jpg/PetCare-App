@@ -17,8 +17,6 @@ Notifications.setNotificationHandler({
   }),
 });
 
-// فایل _layout.tsx ریشه، اولین چیزیه که Expo Router اجرا می‌کنه و دور همه‌ی صفحه‌ها می‌پیچه.
-// پس AuthProvider رو اینجا می‌ذاریم تا همه‌ی صفحه‌ها به useAuth() دسترسی داشته باشن.
 export default function RootLayout() {
   return (
     <AuthProvider>
@@ -45,9 +43,9 @@ function RootNavigator() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
-        {/* صفحه‌های pets هم فقط برای کاربر لاگین‌شده‌ان؛ هدرشون رو pets/_layout.tsx می‌سازه */}
+
         <Stack.Screen name="pets" />
-        {/* این صفحه layout جدا نداره، پس هدرش اینجا تنظیم می‌شه (هم‌شکل هدر pets) */}
+
         <Stack.Screen
           name="diary/new"
           options={{

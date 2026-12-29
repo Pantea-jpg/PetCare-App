@@ -52,14 +52,12 @@ export default function NewDiaryEntryScreen() {
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // Select the first pet when pets finish loading
   useEffect(() => {
     if (!selectedPet && pets.length > 0) {
       setSelectedPet(pets[0].id);
     }
   }, [pets, selectedPet]);
 
-  // Save the diary entry
   const handleSave = async () => {
     if (loading) return;
 
@@ -84,7 +82,6 @@ export default function NewDiaryEntryScreen() {
     let entrySaved = false;
 
     try {
-      // Upload the selected photo first
       if (image) {
         const uploadResult = await uploadPetImage(image.uri, image.mimeType);
 
@@ -95,7 +92,6 @@ export default function NewDiaryEntryScreen() {
         uploadedImagePath = uploadResult.data;
       }
 
-      // Create the diary entry
       const { error } = await createDiaryEntry({
         pet_id: selectedPet,
         title: title.trim(),
@@ -118,7 +114,6 @@ export default function NewDiaryEntryScreen() {
         },
       ]);
     } catch (error) {
-      // Remove the uploaded photo if saving the entry failed
       if (uploadedImagePath && !entrySaved) {
         try {
           const cleanup = await deletePetImage(uploadedImagePath);
@@ -323,7 +318,6 @@ export default function NewDiaryEntryScreen() {
             </View>
           </View>
 
-          {/* Save Button */}
           <TouchableOpacity
             onPress={handleSave}
             disabled={loading || pets.length === 0}

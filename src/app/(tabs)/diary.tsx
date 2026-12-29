@@ -28,7 +28,6 @@ import { colors } from "../../theme";
 import { DiaryEntry, Mood, MOODS } from "../../types/models";
 import { FilterChip } from "../../components/ui/FilterChip";
 
-
 export default function DiaryScreen() {
   const router = useRouter();
   const { pets } = usePets();
@@ -37,12 +36,10 @@ export default function DiaryScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Search and filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPet, setSelectedPet] = useState<string | null>(null);
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
 
-  // Delete diary entry
   const handleDeleteEntry = (entry: DiaryEntry) => {
     Alert.alert(
       "Delete Memory",
@@ -87,7 +84,6 @@ export default function DiaryScreen() {
     );
   };
 
-  // Fetch diary entries
   const fetchDiaryEntries = useCallback(async (isActive?: () => boolean) => {
     try {
       setLoading(true);
@@ -115,7 +111,6 @@ export default function DiaryScreen() {
     }
   }, []);
 
-  // Refresh diary whenever screen gets focus
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
@@ -128,7 +123,6 @@ export default function DiaryScreen() {
     }, [fetchDiaryEntries]),
   );
 
-  // Filter diary entries
   const filteredEntries = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
@@ -146,20 +140,17 @@ export default function DiaryScreen() {
     });
   }, [entries, searchQuery, selectedPet, selectedMood]);
 
-  // Check active filters
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
     selectedPet !== null ||
     selectedMood !== null;
 
-  // Clear all filters
   const clearFilters = () => {
     setSearchQuery("");
     setSelectedPet(null);
     setSelectedMood(null);
   };
 
-  // Initial loading state
   if (loading && entries.length === 0) {
     return (
       <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -173,7 +164,6 @@ export default function DiaryScreen() {
     );
   }
 
-  // Error state
   if (error && entries.length === 0) {
     return (
       <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -235,10 +225,8 @@ export default function DiaryScreen() {
 
             {error && <Text style={styles.inlineError}>{error}</Text>}
 
-            {/* Search and filters are visible only when entries exist */}
             {entries.length > 0 && (
               <>
-                {/* Search */}
                 <View style={styles.search}>
                   <Ionicons
                     name="search-outline"
@@ -269,7 +257,6 @@ export default function DiaryScreen() {
                   )}
                 </View>
 
-                {/* Pet filter */}
                 <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator={false}
@@ -295,7 +282,6 @@ export default function DiaryScreen() {
                   ))}
                 </ScrollView>
 
-                {/* Mood filter */}
                 <ScrollView
                   keyboardShouldPersistTaps="handled"
                   horizontal
@@ -323,7 +309,6 @@ export default function DiaryScreen() {
                   ))}
                 </ScrollView>
 
-                {/* Results and clear filters */}
                 <View style={styles.results}>
                   <Text style={styles.resultsText}>
                     {filteredEntries.length}{" "}
@@ -377,7 +362,6 @@ export default function DiaryScreen() {
         }
       />
 
-      {/* Add memory button */}
       <TouchableOpacity
         onPress={() => router.push("/diary/new")}
         activeOpacity={0.85}

@@ -1,5 +1,4 @@
-// استایل‌ها (AI مجاز: Styling). کامپوننت رو خودت بنویس و این‌ها رو import کن:
-// import { styles } from "./AuthLayout.styles";
+
 import { StyleSheet } from "react-native";
 import { colors, radius, shadows, spacing } from "../../theme";
 
