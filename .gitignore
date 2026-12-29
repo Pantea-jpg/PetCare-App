@@ -40,3 +40,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# AI tool config
+.claude/
+AGENTS.md
