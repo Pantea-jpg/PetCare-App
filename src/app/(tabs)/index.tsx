@@ -106,7 +106,6 @@ export default function MyPetsScreen() {
                 <Text style={styles.subtitle}>Your little furry family</Text>
               </View>
 
-              {/* Show refresh errors even when pets are already displayed. */}
               {error && pets.length > 0 && (
                 <View style={styles.errorBanner}>
                   <Text style={styles.errorBannerText}>{error}</Text>
