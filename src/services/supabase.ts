@@ -12,21 +12,20 @@ if (!supabaseUrl || !supabaseKey) {
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
     storage: AsyncStorage,
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
+    autoRefreshToken: true, //توکن قبل از تمام شدن اعتبارش خودکار تمدید شود.
+    persistSession: true, //	بعد از بستن اپ، کاربر واردشده بماند.
+    detectSessionInUrl: false, // در یو ار ال دنبال سشن نگردد. مخصوص وب
   },
 });
 
-//سه وضعیت مهم برای اپلیکیشن دارد React Native 
+//سه وضعیت مهم برای اپلیکیشن دارد React Native
 // active	اپلیکیشن باز و در حال استفاده است
 // background	اپلیکیشن به پس‌زمینه رفته
 // inactive	اپلیکیشن موقتاً غیرفعال شده
 
-
 AppState.addEventListener("change", (state) => {
   if (state === "active") {
-    supabase.auth.startAutoRefresh();  // سیستم تمدید خودکار توکن فعال می‌شود.
+    supabase.auth.startAutoRefresh(); // سیستم تمدید خودکار توکن فعال می‌شود.
   } else {
     supabase.auth.stopAutoRefresh(); // سیستم تمدید خودکار متوقف می‌شود تا در پس‌زمینه بی‌دلیل فعالیت نکند.
   }

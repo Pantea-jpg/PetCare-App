@@ -38,6 +38,7 @@ export default function LoginScreen() {
         return;
       }
     } catch (error) {
+      // برای خطاهای پیش بینی نشده
       Alert.alert("Error", "Something went wrong.");
     } finally {
       setLoading(false);

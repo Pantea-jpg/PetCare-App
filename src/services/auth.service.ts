@@ -7,10 +7,13 @@ import { getAuthErrorMessage } from "../utils/authErrors";
 type AuthResult = { error: string | null };
 
 type SignUpResult = AuthResult & {
-  // true یعنی حساب ساخته شد ولی کاربر باید اول ایمیلش رو تأیید کنه
-  // (وقتی Confirm email توی Supabase روشنه، session ساخته نمی‌شه)
   needsEmailConfirmation: boolean;
 };
+
+// type SignUpResult = {
+//   error: string | null;
+//   needsEmailConfirmation: boolean;
+// };
 
 export const signUp = async (
   name: string,
@@ -39,7 +42,8 @@ export const signUp = async (
     };
   }
 
-  return { error: null, needsEmailConfirmation: !data.session };
+  return { error: null, needsEmailConfirmation: !data.session }; 
+  //اگه سشن داشته باشه نمیخواد ایمیل تایید کنه
 };
 
 export const signIn = async (email: string, password: string): Promise<AuthResult> => {
@@ -53,7 +57,8 @@ export const signIn = async (email: string, password: string): Promise<AuthResul
     return { error: getAuthErrorMessage(error) };
   }
 
-  // لازم نیست session رو برگردونیم: AuthContext خودش با onAuthStateChange باخبر می‌شه
+  // لازم نیست سشن رو برگردونیم: 
+  // AuthContext خودش با onAuthStateChange باخبر می‌شه
   return { error: null };
 };
 

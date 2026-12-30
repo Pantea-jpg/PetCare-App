@@ -7,7 +7,10 @@ import {
   useContext,
 } from "react";
 import { supabase } from "../services/supabase";
-import { hasNotificationPermission, rescheduleVaccinationReminders } from "../services/notifications.service";
+import {
+  hasNotificationPermission,
+  rescheduleVaccinationReminders,
+} from "../services/notifications.service";
 import { getRemindersEnabled } from "../services/storage.service";
 
 interface AuthContextType {
@@ -27,6 +30,7 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  //این لودینگ برای وقتیه که کاربر اپ رو باز میکنه. داره چک میکنه که کاربر وارد شده و سشن معتبر داره؟
 
   useEffect(() => {
     const getSession = async () => {
@@ -57,9 +61,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     return () => {
       subscription.unsubscribe();
+      //       فرض کن کاربر از کامپوننت AuthProvider خارج بشه، ولی Listener همچنان فعال بمونه.
+      // ممکنه Listenerهای اضافی ایجاد بشن و باعث مصرف منابع یا اجرای Callback های غیرضروری بشن.
     };
   }, []);
 
+  //وقتی کاربر وارد شده، نوتیفیکیشن‌ها را دوباره تنظیم می‌کند
   useEffect(() => {
     if (!session?.user.id) return;
 
@@ -74,6 +81,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
         if (!hasPermission) return;
 
         await rescheduleVaccinationReminders();
+        // مثلاً فرض کن کاربر برنامه رو بسته و دوباره باز کرده
+        // می‌خوایم نوتیفیکیشنهای مربوط به واکسن همچنان به‌درستی زمان‌بندی شده باشن.
       } catch (error) {
         console.error("Error restoring vaccination reminders:", error);
       }

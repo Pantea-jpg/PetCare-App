@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Alert,
   View,
@@ -123,27 +123,23 @@ export default function DiaryScreen() {
     }, [fetchDiaryEntries]),
   );
 
-  const filteredEntries = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+  const query = searchQuery.trim().toLowerCase();
 
-    return entries.filter((entry) => {
-      const matchesSearch =
-        !query ||
-        entry.title.toLowerCase().includes(query) ||
-        (entry.description?.toLowerCase().includes(query) ?? false);
+  const filteredEntries = entries.filter((entry) => {
+    const matchesSearch =
+      !query ||
+      entry.title.toLowerCase().includes(query) ||
+      (entry.description?.toLowerCase().includes(query) ?? false);
 
-      const matchesPet = !selectedPet || entry.pet_id === selectedPet;
+    const matchesPet = !selectedPet || entry.pet_id === selectedPet;
 
-      const matchesMood = !selectedMood || entry.mood === selectedMood;
+    const matchesMood = !selectedMood || entry.mood === selectedMood;
 
-      return matchesSearch && matchesPet && matchesMood;
-    });
-  }, [entries, searchQuery, selectedPet, selectedMood]);
+    return matchesSearch && matchesPet && matchesMood;
+  });
 
   const hasActiveFilters =
-    searchQuery.trim().length > 0 ||
-    selectedPet !== null ||
-    selectedMood !== null;
+    query !== "" || selectedPet !== null || selectedMood !== null;
 
   const clearFilters = () => {
     setSearchQuery("");

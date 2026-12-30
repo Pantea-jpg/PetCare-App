@@ -6,7 +6,7 @@ export const SPECIES = [
   "hamster",
   "other",
 ] as const;
-export const GENDERS = ["male", "female", "unknown"] as const;
+export const GENDERS = ["male", "female", "unknown"] as const; //Readonly Tuple
 
 export type Species = (typeof SPECIES)[number];
 export type Gender = (typeof GENDERS)[number];
@@ -72,6 +72,7 @@ export interface NewVaccination {
 }
 
 export interface Reminder {
+  //جدول نیست فقط داده ایه که صفحه ازش استفاده میکنه
   id: string;
   name: string;
   petName: string;
@@ -103,6 +104,7 @@ export interface NewDiaryEntry {
 export type Mood = "happy" | "playful" | "sleepy" | "hungry" | "sad" | "grumpy";
 
 export const MOODS: {
+  //یک آرایه از این آبجکت ها
   value: Mood;
   label: string;
   emoji: string;
